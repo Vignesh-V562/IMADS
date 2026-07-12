@@ -1,0 +1,145 @@
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap');
+
+:root {
+  --font-primary: 'Outfit', sans-serif;
+  --font-secondary: 'Plus Jakarta Sans', sans-serif;
+
+  /* Dark mode palette (default) */
+  --bg-main: #0b0f19;
+  --bg-card: rgba(17, 24, 39, 0.7);
+  --bg-card-hover: rgba(26, 36, 57, 0.8);
+  --border-glow: rgba(99, 102, 241, 0.2);
+  --border-glow-focus: rgba(99, 102, 241, 0.45);
+  
+  --color-primary: #6366f1; /* Indigo */
+  --color-secondary: #a855f7; /* Purple */
+  --color-accent: #f43f5e; /* Rose */
+  --color-success: #10b981; /* Emerald */
+  
+  --text-main: #f3f4f6;
+  --text-muted: #9ca3af;
+  --text-inverse: #0b0f19;
+
+  /* Highlights */
+  --highlight-ai-bg: rgba(244, 63, 94, 0.15);
+  --highlight-ai-border: rgba(244, 63, 94, 0.6);
+  --highlight-ai-text: #fda4af;
+  --highlight-ai-glow: rgba(244, 63, 94, 0.35);
+
+  --highlight-human-bg: rgba(16, 185, 129, 0.1);
+  --highlight-human-border: rgba(16, 185, 129, 0.4);
+  --highlight-human-text: #6ee7b7;
+}
+
+* {
+  box-sizing: border-box;
+  padding: 0;
+  margin: 0;
+}
+
+body {
+  background: radial-gradient(circle at 50% 0%, #1e1b4b 0%, var(--bg-main) 70%);
+  color: var(--text-main);
+  font-family: var(--font-primary);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Glassmorphism utility card */
+.glass-panel {
+  background: var(--bg-card);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid var(--border-glow);
+  border-radius: 16px;
+  box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.glass-panel:hover {
+  border-color: var(--border-glow-focus);
+  box-shadow: 0 8px 32px 0 rgba(99, 102, 241, 0.1);
+}
+
+/* AI Highlight span styling */
+.ai-highlight {
+  background: var(--highlight-ai-bg);
+  border-bottom: 2px solid var(--highlight-ai-border);
+  color: var(--highlight-ai-text);
+  padding: 2px 4px;
+  margin: 0 1px;
+  border-radius: 4px;
+  cursor: help;
+  position: relative;
+  transition: all 0.2s ease;
+  box-shadow: 0 0 8px var(--highlight-ai-glow);
+}
+
+.ai-highlight:hover {
+  background: rgba(244, 63, 94, 0.25);
+  box-shadow: 0 0 12px var(--highlight-ai-glow);
+}
+
+/* Human Highlight span styling */
+.human-highlight {
+  background: var(--highlight-human-bg);
+  border-bottom: 2px solid var(--highlight-human-border);
+  color: var(--highlight-human-text);
+  padding: 2px 4px;
+  margin: 0 1px;
+  border-radius: 4px;
+}
+
+/* Buttons */
+.btn-primary {
+  background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-secondary) 100%);
+  color: #ffffff;
+  border: none;
+  padding: 12px 24px;
+  border-radius: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  font-family: var(--font-secondary);
+  box-shadow: 0 4px 14px rgba(99, 102, 241, 0.4);
+}
+
+.btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(99, 102, 241, 0.6);
+}
+
+.btn-primary:active {
+  transform: translateY(0);
+}
+
+.btn-primary:disabled {
+  background: #374151;
+  color: #9ca3af;
+  box-shadow: none;
+  cursor: not-allowed;
+  transform: none;
+}
+
+/* Animation utilities */
+@keyframes pulseGlow {
+  0%, 100% {
+    opacity: 0.6;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+.pulsing-dot {
+  width: 10px;
+  height: 10px;
+  background-color: var(--color-accent);
+  border-radius: 50%;
+  display: inline-block;
+  animation: pulseGlow 1.5s infinite;
+  box-shadow: 0 0 8px var(--color-accent);
+}

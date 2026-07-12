@@ -1,0 +1,10 @@
+# IMADS Deployment — HuggingFace Spaces Requirements
+# Install these in your Space or Docker container
+
+torch>=2.0
+transformers>=4.44
+pytorch-crf>=0.7.2
+captum>=0.7
+gradio>=4.40
+nltk
+numpy
